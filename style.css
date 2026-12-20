@@ -1,20 +1,28 @@
-body {
+/* all the text essentailly and background, also crt flicker */
+body { 
     margin: 0;
     background-color: #000;
-    color: #8c66d1;
+    color: rgba(140,102,209,1.000);
     font-family: ANC;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-image: url('PIT_ARG_Mock-up (2).png');
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100% 100%;
     
-    overflow-y: auto; /* Enable vertical scrolling */
+    overflow-y: hidden;
+    text-shadow:
+     0 0 1px rgba(255, 255, 255, 0.8),
+     0 0 15px rgba(140, 102, 209, 0.6);
+    z-index: 1;
+    animation: flicker 0.23s infinite steps(1);
+    position: relative;
 }
 
+/* helps with crt bloom */
+.blur {
+    filter: blur(0.4px);
+}
+/* sizing i guess */
 #terminal-container {
     padding: 20px;
     text-align: center;
@@ -38,7 +46,7 @@ label {
     margin-bottom: 5px;
     font-size: 18px;
 }
-
+/* making the box placing good */
 input {
     margin-bottom: 15px;
     padding: 10px;
@@ -52,7 +60,7 @@ input {
     font-size: 18px;
     font-family: ANC;
 }
-
+/* making the button good */
 button {
     padding: 10px;
     border: none;
@@ -65,11 +73,11 @@ button {
     font-size: 18px;
     font-family: ANC;
 }
-
+/* button gets lighter when hovered over */
 button:hover {
     background-color: #BB86FC;
 }
-
+/* wrong password lol */
 #error-message {
     color: #FF5733;
     font-size: 14px;
@@ -80,14 +88,14 @@ button:hover {
 #loading-message, #main-menu, #manyw-page {
     margin-top: 20px;
 }
-
+/* boxes existance */
 #input-boxes {
     display: flex;
     justify-content: center;
     gap: 10px;
     margin-bottom: 20px;
 }
-
+/* box text good */
 #input-boxes input {
     width: 80px;
     height: 115px;
@@ -104,28 +112,28 @@ button:hover {
 #submit-button, #back-button {
     margin-top: 20px;
 }
-
+/* cool custom font */
 @font-face {
     font-family: Half-Regular;
     src: url(Half-Regular.ttf);
 }
-
+/* cool normal font */
 @font-face {
     font-family: ANC;
     src: url(ANC.ttf);
 }
-
+/* ooooh glow */
 b {
-    text-shadow: 0 0 7px #8c00ff, 0 0 17px #8c00ff;
+    text-shadow: 0 0 4px #8c00ff, 0 0 17px #8c00ff;
 }
-
+/* the welcome thing believe it or not */
 .Welcome {
     position: absolute;
     top: 40px;
     right: 50px;
     font-size: 45px;
 }
-
+/* this is the logo on the log pages i think */
 .cLogo {
     position: absolute;
     top: 10px;
@@ -133,93 +141,20 @@ b {
     width: 27%;
     filter: drop-shadow(0 0 0.45rem #8c00ff);
 }
-
+/* okay so after some looking, this is the logo on the main menu */
 .Logo {
     width: 85%;
     filter: drop-shadow(0 0 0.45rem #8c00ff);
 }
-
-.manyw-content {
+/* fsr in the original code i had made a seperate identical class for every page. im a master coder */
+.log-content {
     text-align: left;
     margin-top: 20px;
     height: 50vh;
     
 }
 
-
-.nlabs-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.prone-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.nwdwn-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.lilia-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.aubrn-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.white-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.evrly-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-    
-}
-
-.lstar-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-}
-
-.simx2-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-}
-
-.marin-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-}
-
-.nikog-content {
-    text-align: left;
-    margin-top: 20px;
-    height: 50vh;
-}
-
+/* weird shit */
 #aubrn-boxes {
     width: 80px;
     height: 600px;
@@ -233,12 +168,12 @@ b {
     gap: 10px;
     margin-bottom: 20px;
 }
-
+/* more weird shit */
 #aubrn-button {
     margin-top: 20px;
     height: 300px;
 }
-
+/* the logo for aubrn... i think? */
 .aLogo {
     position: absolute;
     top: -500px;
@@ -248,15 +183,15 @@ b {
     filter: drop-shadow(0 0 0.45rem #8c00ff);
 }
 
-
+/* woah it appears */
 .fade-in {
     animation: fadeIn 1s forwards;
   }
-
+/* woah it disapears */
   .fade-out {
     animation: fadeOut 1s forwards;
   }
-
+/* i already made a comment for this but this is the actual animation */
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -265,7 +200,7 @@ b {
       opacity: 1;
     }
   }
-
+/* same thing */
   @keyframes fadeOut {
     from {
       opacity: 1;
@@ -274,3 +209,322 @@ b {
       opacity: 0;
     }
   }
+/* woah scanlines that move */
+  .crt::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(rgba(0, 0, 0, 0.2) 0%, transparent 80%), linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 4px 4px, 100% 3px, 2px 100%;
+  pointer-events: none;
+  animation: scrolll 200s linear infinite;
+}
+/* woah the animation for the scrolling that i had to add an extra l to since scroll is already a input into animation */
+@keyframes scrolll {
+    0% {
+        background-position: 0 0, 0 0, 0 0;
+    }
+    100% {
+        background-position: 0 0, 0 100vh, 0 0;
+    }
+  }
+/* unstable laser effect ig */
+@keyframes flicker {
+  0% {
+    opacity: 0.953; 
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  7% {
+    opacity: 0.912; 
+    text-shadow: 2px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  13% {
+    opacity: 0.984; 
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  25% {
+    opacity: 0.921; 
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  32% {
+    opacity: 0.999; 
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  41% {
+    opacity: 0.942;
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  53% { 
+    opacity: 0.910;
+    text-shadow: -2.5px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  68% { 
+    opacity: 0.902;
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  74% { 
+    opacity: 0.988;
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  94% { 
+    opacity: 0.922;
+    text-shadow: 3px 0 15px rgba(140, 102, 209, 0.6);
+ }
+  100% { 
+    opacity: 0.953;
+    text-shadow: 0px 0 15px rgba(140, 102, 209, 0.6);
+ }
+}
+/* another one, this one is set to a longer prime number to make it more random overall */
+@keyframes flicker2 {
+    0% {
+      opacity: 0.923; 
+   }
+    9% {
+      opacity: 0.992;  
+   }
+    17% {
+      opacity: 0.984;   
+   }
+    22% {
+      opacity: 0.921; 
+   }
+    31% {
+      opacity: 0.938;
+   }
+    48% {
+      opacity: 0.990; 
+   }
+    59% { 
+      opacity: 0.960; 
+   }
+    72% { 
+      opacity: 0.932; 
+   }
+    78% { 
+      opacity: 0.921;
+   }
+    97% { 
+      opacity: 0.966;
+   }
+    100% { 
+      opacity: 0.923;
+   }
+  }
+/* i think this is the overlay on top of the scanlines? idk man, it looks bad without it and i found this online */
+.crt::after { 
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0px;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  
+}
+/* this sort of simulates the screen curve */
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 200px rgba(0,0,0,0.9) inset;
+    pointer-events: none;
+    z-index: 3;
+  } 
+
+
+audio {
+  background-image: url('Logo.png');
+}
+
+@keyframes loadUp {
+  0% {
+    filter: brightness(0%) opacity(0%);
+    transform: scale3d(0.1, 0.1, 0.1);
+    clip-path: circle(90% at 50% 50%); 
+    
+  }
+  1% {
+    filter: opacity(0%);
+  }
+  96% {
+    filter: opacity(0%);
+    transform: scale3d(0.1, 0.01, 0.05);
+  }
+  97% {
+    transform: scale3d(0.15, 0.1, 0.1);
+    clip-path: circle(35% at 50% 50%); 
+    filter: brightness(0%) invert(1) opacity(100%);
+     
+  }
+  98% {
+    transform: scale3d(0.2, 0.01, 0.5);
+  }
+  99% {
+    transform: scale3d(1, 0.01, 1);
+    filter: brightness(50%) opacity(50%) invert(.8);
+    
+  }
+  
+  
+  100% {
+    transform: none !important;
+    filter: none;
+    clip-path: none !important;
+  }
+  
+}
+
+.screen {
+  display: none;
+  
+}
+
+.screen.animate {
+  display: block;
+  animation: loadUp 10s forwards, flicker 0.23s infinite steps(1), flicker2  3.11s infinite steps(3);
+  animation-delay: 5s;
+  position: fixed;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  filter: opacity(0);
+  overflow: auto;
+  background-image: url("PIT_ARG_Mock-up\ \(2\).png");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  z-index: -10;
+  
+}
+
+
+
+.os-logo {
+  display: none;
+}
+
+.os-logo.animate {
+  display: block;
+  animation: osLoad 7.5s forwards;
+  animation-delay: 5s;
+  opacity: 0;
+  position: absolute;
+  margin: auto;
+  width: 75%;
+  visibility: hidden;
+}
+
+@keyframes osLoad {
+ 0% {
+  opacity: 0;
+  visibility: visible;
+ }
+ 25% {
+  opacity: 0;
+ }
+ 50% {
+  opacity: 1;
+ }
+ 57% {
+  opacity: 1;
+ }
+ 58% {
+  opacity: 0.87;
+ }
+ 59% {
+  opacity: 1;
+ }
+ 64% {
+  opacity: 1;
+ }
+ 65% {
+  opacity: 0.84;
+ }
+ 66% {
+  opacity: 0.59;
+ }
+ 67% {
+  opacity: 1;
+ }
+ 69% {
+  opacity: 1;
+ }
+ 70% {
+  opacity: .81;
+ }
+ 71% {
+  opacity: 1;
+ }
+ 80% {
+ opacity: 1;
+ }
+ 100% {
+ display: none;
+ visibility: hidden;
+ }
+
+}
+
+.power-btn {
+  background-color: black;
+  color: white;
+  border: none;
+  width: 100%;
+  height: 100%;
+  font-size: 200px;
+  position: absolute;
+  margin: auto;
+  animation: terminal-flash 2s infinite steps(1);
+  z-index: 0;
+}
+
+.power-btn:hover {
+  background-color: black;
+  color: white;
+  border: none;
+  width: 100%;
+  height: 100%;
+  font-size: 200px;
+  position: absolute;
+  margin: auto;
+  animation: terminal-flash 2s infinite steps(1);
+  z-index: 0;
+}
+
+.power-btn.used {
+  display: none;
+}
+
+@keyframes terminal-flash {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.flash-warning {
+  background-color: black;
+  color: white;
+  font-size: 20px;
+  z-index: 1;
+  position: absolute;
+  bottom: 100px;
+}
+
+.flash-warning.used {
+  display: none;
+}

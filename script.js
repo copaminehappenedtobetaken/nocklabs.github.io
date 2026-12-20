@@ -1,563 +1,323 @@
-document.getElementById('login-form').addEventListener('submit', function(event) {
-    event.preventDefault();
+// js file of doom and despair
 
-    const username = document.getElementById('username').value;
-    const password = document.getElementById('password').value;
+function main() {
+    // all the pages lol
+    const codeMap = {   
+        manyw: "manyw-page",
+        nlabs: "nlabs-page",
+        prone: "prone-page",
+        nwdwn: "nwdwn-page",
+        virus: "nwdwn-page",
+        lilia: "lilia-page",
+        mwp02: "lilia-page",
+        white: "white-page",
+        mwp04: "white-page",
+        evrly: "evrly-page",
+        mwp01: "evrly-page",
+        beta4: "white-page",
+        lstar: "lstar-page",
+        mwp03: "lstar-page",
+        chloe: "lstar-page",
+        jhnsn: "lstar-page",
+        simx2: "simx2-page",
+        jonas: "simx2-page",
+        marin: "marin-page",
+        ctrlz: "marin-page",
+        nikog: "nikog-page",
+        kaela: "caela-page",
+        blank: "blank-page",
+        mwp00: "blank-page",
+        mayag: "mayag-page",
+        mn801: "mn801-page",
+        nn104: "nn104-page",
+        ff300: "ff300-page",
+        fgf30: "fgf30-page",
+        ang37: "ang37-page",
+        nf801: "nf801-page",
+        gn801: "gn801-page",
+        fg8xx: "fg8xx-page",
+        no317: "no317-page",
+        alt6s: "alt6s-page",
+        jg213: "jg213-page",
+        web4c: "web4c-page",
+        tvs52: "tvs52-page",
+        gwb7a: "gwb7a-page",
+        egb7e: "egb7e-page",
+        nwb7a: "nwb7a-page",
+        nab7e: "nab7e-page",
+        gnb7b: "gnb7b-page",
+        web7c: "web7c-page",
+        gwb7x: "gwb7x-page",
+        gfb7b: "gfb7b-page",
+        a1101: "a1101-page",
+        a1102: "a1102-page",
+        a1031: "a1031-page",
+        au408: "au408-page",
+        a1104: "A1104-page",
+        a1105: "A1105-page",
+        a1108: "A1108-page",
+        smkii: "SMKII-page",
+        asher: "asher-page"
+    }
 
-    // Hardcoded credentials for demonstration purposes
-    const correctUsername = 'xZyk03';
-    const correctPassword = 'mom3nts_passiNG';
+    
 
-    const errorMessage = document.getElementById('error-message');
-    const loadingMessage = document.getElementById('loading-message');
-    const loginContainer = document.getElementById('login-container');
-    const mainMenu = document.getElementById('main-menu');
+    let isUser2 = false;
+    // easy fading shit
+    function fadeToPage(pageId) { 
+        const mainMenu = document.getElementById('main-menu');
+        const page = document.getElementById(pageId);
 
-    if (username === correctUsername && password === correctPassword) {
-        errorMessage.style.display = 'none';
-        loginContainer.classList.add('fade-out');
+        mainMenu.classList.add('fade-out');
 
-        setTimeout(function() {
-            loginContainer.style.display = 'none';
-            loadingMessage.style.display = 'block';
-            loadingMessage.classList.add('fade-in');
+        setTimeout(() => {
+            mainMenu.style.display = 'none';
+            page.style.display = 'block';
+            page.classList.add('fade-in');
+            mainMenu.classList.remove('fade-out');
+        }, 1000);
+    }
+    // this saves 200 lines, essentially this handles all back buttons
+    function fadeBackToMenu(pageId) {   
+        const page = document.getElementById(pageId);
+        const mainMenu = document.getElementById("main-menu");
+
+        page.classList.add("fade-out");
+
+        setTimeout(() => {
+            page.style.display = "none";
+            mainMenu.style.display = "block";
+            mainMenu.classList.add("fade-in");
+            page.classList.remove("fade-out");
+        }, 1000);
+    }
+    // we be delaying that shit
+    function wait(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+
+    // i think this submits everything...? future me: just the login is submitted by ths
+    document.getElementById('login-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        
+        // user and pass
+        const correctUsername = 'xZyk03';
+        const correctPassword = 'mom3nts_passiNG';
+        const correctUsername2 = 'NOCKGUEST';
+        const correctPassword2 = 'CarpeFuturum';
+        const correctUsername3 = 'Portfolio';
+        const correctPassword3 = 'Portfolio';
+        // more constants i guess lol
+        const errorMessage = document.getElementById('error-message');
+        const loadingMessage = document.getElementById('loading-message');
+        const loginContainer = document.getElementById('login-container');
+        const mainMenu = document.getElementById('main-menu');
+        // login functions
+        if (username === correctUsername && password === correctPassword) { 
+            errorMessage.style.display = 'none';
+            loginContainer.classList.add('fade-out');
 
             setTimeout(function() {
-                loadingMessage.classList.remove('fade-in');
-                loadingMessage.classList.add('fade-out');
+                loginContainer.style.display = 'none';
+                loginContainer.classList.remove('fade-out');
+                loadingMessage.style.display = 'block';
+                loadingMessage.classList.add('fade-in');
 
                 setTimeout(function() {
-                    loadingMessage.style.display = 'none';
-                    mainMenu.style.display = 'block';
-                    mainMenu.classList.add('fade-in');
-                    document.getElementById('input1').focus();
-                }, 1000);
-            }, 1500);
-        }, 1000);
-    } else {
-        errorMessage.style.display = 'block';
-    }
-});
+                    loadingMessage.classList.remove('fade-in');
+                    loadingMessage.classList.add('fade-out');
 
-function handleInput(currentInput, nextInputId, prevInputId) {
-    if (currentInput.value.length === 1 && nextInputId) {
-        document.getElementById(nextInputId).focus();
-    }
-}
+                    setTimeout(function() {
+                        loadingMessage.style.display = 'none';
+                        loadingMessage.classList.remove('fade-out');
+                        mainMenu.style.display = 'block';
+                        mainMenu.classList.add('fade-in');
+                        document.getElementById('input1').focus();
+                    }, 1000);
+                }, 1500);
+            }, 1000);
+        } else if (username === correctUsername2 && password === correctPassword2) { 
+            errorMessage.style.display = 'none';
+            isUser2 = true
+            loginContainer.classList.add('fade-out');
+            document.getElementById("Welcome").textContent = "Welcome, GUEST.";
 
-function handleBackspace(event, prevInputId) {
-    if (event.key === 'Backspace' && event.target.value.length === 0) {
-        event.preventDefault();
-        if (prevInputId) {
-            document.getElementById(prevInputId).focus();
+            setTimeout(function() {
+                loginContainer.style.display = 'none';
+                loginContainer.classList.remove('fade-out');
+                loadingMessage.style.display = 'block';
+                loadingMessage.classList.add('fade-in');
+
+                setTimeout(function() {
+                    loadingMessage.classList.remove('fade-in');
+                    loadingMessage.classList.add('fade-out');
+
+                    setTimeout(function() {
+                        loadingMessage.style.display = 'none';
+                        loadingMessage.classList.remove('fade-out');
+                        mainMenu.style.display = 'block';
+                        mainMenu.classList.add('fade-in');
+                        document.getElementById('input1').focus();
+                    }, 1000);
+                }, 1500);
+            }, 1000);
+        } else if (username === correctUsername3 && password === correctPassword3) { 
+            errorMessage.style.display = 'none';
+            loginContainer.classList.add('fade-out');
+            document.getElementById("Welcome").textContent = "Welcome, Business.";
+
+            setTimeout(function() {
+                loginContainer.style.display = 'none';
+                loginContainer.classList.remove('fade-out');
+                loadingMessage.style.display = 'block';
+                loadingMessage.classList.add('fade-in');
+
+                setTimeout(function() {
+                    loadingMessage.classList.remove('fade-in');
+                    loadingMessage.classList.add('fade-out');
+
+                    setTimeout(function() {
+                        loadingMessage.style.display = 'none';
+                        loadingMessage.classList.remove('fade-out');
+                        mainMenu.style.display = 'block';
+                        mainMenu.classList.add('fade-in');
+                        document.getElementById('input1').focus();
+                    }, 1000);
+                }, 1500);
+            }, 1000);
+        } else {
+            errorMessage.style.display = 'block';
         }
-    }
-}
+    });
+    // i think this just makes the whole code system work. i think.
+    document.getElementById('submit-button').addEventListener('click', function() { 
+        checkCode();
+    
+    });
 
-document.getElementById('submit-button').addEventListener('click', function() {
-    const code = [
-        document.getElementById('input1').value,
-        document.getElementById('input2').value,
-        document.getElementById('input3').value,
-        document.getElementById('input4').value,
-        document.getElementById('input5').value
-    ].join('');
+    function checkCode() {
+        const code = [
+            document.getElementById('input1').value,
+            document.getElementById('input2').value,
+            document.getElementById('input3').value,
+            document.getElementById('input4').value,
+            document.getElementById('input5').value
+        ].join('');
 
-    const mainMenu = document.getElementById('main-menu');
-    const manywPage = document.getElementById('manyw-page');
-    const nlabsPage = document.getElementById('nlabs-page');
-    const pronePage = document.getElementById('prone-page');
-    const nwdwnPage = document.getElementById('nwdwn-page');
-    const liliaPage = document.getElementById('lilia-page');
-    const aubrnPage = document.getElementById('aubrn-page');
-    const whitePage = document.getElementById('white-page');
-    const evrlyPage = document.getElementById('evrly-page');
-    const lstarPage = document.getElementById('lstar-page');
-    const simx2Page = document.getElementById('simx2-page');
-    const marinPage = document.getElementById('marin-page');
-    const nikogPage = document.getElementById('nikog-page');
-    const aubrnPage1 = document.getElementById('aubrn-page1');
-    const blankPage = document.getElementById('blank-page');
-    const caelaPage = document.getElementById('caela-page');
-    const mayagPage = document.getElementById('mayag-page');
+        const pageId = codeMap[code];
 
-    if (code === 'aubrn') {
-        setTimeout(() => {
-            
+
+        const mainMenu = document.getElementById('main-menu');
+        const aubrnPage = document.getElementById('aubrn-page');
+        const aubrnPage1 = document.getElementById('aubrn-page1');
+        // FUCK THAT SHIT UP
+        if (code === 'aubrn') { 
             setTimeout(() => {
-                mainMenu.style.display = 'none';
-                aubrnPage1.style.display = 'block';
+            
+                setTimeout(() => {
+                    mainMenu.style.display = 'none';
+                    aubrnPage1.style.display = 'block';
                 
 
-                setTimeout(() => {
+                    setTimeout(() => {
                     
 
-                    setTimeout(() => {
-                        aubrnPage1.style.display = 'none';
-                        aubrnPage.style.display = 'block';
+                        setTimeout(() => {
+                            aubrnPage1.style.display = 'none';
+                            aubrnPage.style.display = 'block';
                         
 
-                        setTimeout(() => {
-                            alert('040825: continuity error!')
-                            window.location.href = "about:blank";
-                        }, 4000);
+                            setTimeout(() => {
+                                alert('040825: continuity error!')
+                                window.location.href = "about:blank";
+                            }, 4000);
+                        }, 1000);
                     }, 1000);
                 }, 1000);
             }, 1000);
-        }, 1000);
-    } else if (code === 'manyw') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            manywPage.style.display = 'block';
-            manywPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'nlabs') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            nlabsPage.style.display = 'block';
-            nlabsPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'prone') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            pronePage.style.display = 'block';
-            pronePage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'nwdwn') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            nwdwnPage.style.display = 'block';
-            nwdwnPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-     } else if (code === 'virus') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            nwdwnPage.style.display = 'block';
-            nwdwnPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'lilia') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            liliaPage.style.display = 'block';
-            liliaPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'mwp02') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            liliaPage.style.display = 'block';
-            liliaPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'white') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            whitePage.style.display = 'block';
-            whitePage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'mwp04') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            whitePage.style.display = 'block';
-            whitePage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'evrly') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            evrlyPage.style.display = 'block';
-            evrlyPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'mwp01') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            evrlyPage.style.display = 'block';
-            evrlyPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'beta4') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            whitePage.style.display = 'block';
-            whitePage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'lstar') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            lstarPage.style.display = 'block';
-            lstarPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'mwp03') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            lstarPage.style.display = 'block';
-            lstarPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'chloe') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            lstarPage.style.display = 'block';
-            lstarPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'jhnsn') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            lstarPage.style.display = 'block';
-            lstarPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'simx2') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            simx2Page.style.display = 'block';
-            simx2Page.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'jonas') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            simx2Page.style.display = 'block';
-            simx2Page.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'marin') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            marinPage.style.display = 'block';
-            marinPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'ctrlz') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            marinPage.style.display = 'block';
-            marinPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'nikog') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            nikogPage.style.display = 'block';
-            nikogPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    }  else if (code === 'kaela') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            caelaPage.style.display = 'block';
-            caelaPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'blank') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            blankPage.style.display = 'block';
-            blankPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'mwp00') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            blankPage.style.display = 'block';
-            blankPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } else if (code === 'mayag') {
-        mainMenu.classList.add('fade-out');
-        setTimeout(() => {
-            mainMenu.style.display = 'none';
-            mayagPage.style.display = 'block';
-            mayagPage.classList.add('fade-in');
-            mainMenu.classList.remove('fade-out');
-        }, 1000);
-    } 
-    
-});
-    
-document.getElementById('back-button1').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const manywPage = document.getElementById('manyw-page');
-
-    manywPage.classList.add('fade-out');
-    setTimeout(() => {
-        manywPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        manywPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.addEventListener('DOMContentLoaded', (event) => {
-    const inputField = document.getElementById('input1');
-
-    inputField.addEventListener('input', (event) => {
-        event.target.value = event.target.value.toLowerCase();
-    });
-
-    inputField.addEventListener('keydown', (event) => {
-        if (event.key.length === 1 && event.key === event.key.toUpperCase() && event.key !== event.key.toLowerCase()) {
-            event.preventDefault();
+        } else if (pageId && isUser2 === false) {
+            fadeToPage(pageId);
+        } else if (pageId && isUser2 === true) {
+            fadeToPage(pageId + '2')
+        } else{
+            // handles invalid codes
+            alert("Invalid code");
         }
+    }
+    document.addEventListener("click", (event) => {
+        // if its a back button, it works
+        if (!event.target.classList.contains("back-button")) return;
+
+        // grab the ID
+        const pageId = event.target.dataset.page;
+
+        // go back to main
+        fadeBackToMenu(pageId);
     });
-});
+    const inputs = ["input1", "input2", "input3", "input4", "input5"];
 
-document.addEventListener('DOMContentLoaded', (event) => {
-    const inputField = document.getElementById('input2');
+    inputs.forEach((id, index) => {
+        const field = document.getElementById(id);
 
-    inputField.addEventListener('input', (event) => {
-        event.target.value = event.target.value.toLowerCase();
+        // i dont know how i thought this was mobile support, this is just the code enter system
+        field.addEventListener("keydown", e => {
+            e.target.value = e.target.value.toLowerCase();
+
+            if (e.key === "Backspace") {
+                return;
+            }
+
+            if (e.key === "Enter") {
+                checkCode();
+            }
+
+            if (e.target.value.length === 1 && inputs[index + 1]) {
+                document.getElementById(inputs[index + 1]).focus();
+            }
+        });
+
+        // we're going back in text to the first input to get typos off the menu
+        field.addEventListener("keydown", e => {
+            if (e.key === "Backspace") {
+                // this singluar millisecond fixes the entire issue of the last letter being skipped. thank you javascript
+                wait(1).then(() => { document.getElementById(inputs[index - 1]).focus(); });
+            }
+        });
     });
+}
 
-    inputField.addEventListener('keydown', (event) => {
-        if (event.key.length === 1 && event.key === event.key.toUpperCase() && event.key !== event.key.toLowerCase()) {
-            event.preventDefault();
-        }
-    });
+// starts the main function on the power button clic- ahem, i mean, turns on the terminal
+
+const powerButton = document.querySelector('.power-btn');
+const content = document.querySelector('.screen');
+const osLogo = document.querySelector('.os-logo');
+const flashWarning = document.querySelector('.flash-warning');
+
+powerButton.addEventListener('click', () => {
+    content.classList.add('animate');
+    osLogo.classList.add('animate');
+    powerButton.classList.add('used');
+    flashWarning.classList.add('used');
+    main();
 });
 
-document.addEventListener('DOMContentLoaded', (event) => {
-    const inputField = document.getElementById('input3');
-
-    inputField.addEventListener('input', (event) => {
-        event.target.value = event.target.value.toLowerCase();
-    });
-
-    inputField.addEventListener('keydown', (event) => {
-        if (event.key.length === 1 && event.key === event.key.toUpperCase() && event.key !== event.key.toLowerCase()) {
-            event.preventDefault();
-        }
-    });
-});
-
-document.addEventListener('DOMContentLoaded', (event) => {
-    const inputField = document.getElementById('input4');
-
-    inputField.addEventListener('input', (event) => {
-        event.target.value = event.target.value.toLowerCase();
-    });
-
-    inputField.addEventListener('keydown', (event) => {
-        if (event.key.length === 1 && event.key === event.key.toUpperCase() && event.key !== event.key.toLowerCase()) {
-            event.preventDefault();
-        }
-    });
-});
-
-document.addEventListener('DOMContentLoaded', (event) => {
-    const inputField = document.getElementById('input5');
-
-    inputField.addEventListener('input', (event) => {
-        event.target.value = event.target.value.toLowerCase();
-    });
-
-    inputField.addEventListener('keydown', (event) => {
-        if (event.key.length === 1 && event.key === event.key.toUpperCase() && event.key !== event.key.toLowerCase()) {
-            event.preventDefault();
-        }
-    });
-});
-
-
-document.getElementById('back-button2').addEventListener('click', function() {
+function logOut() { 
     const mainMenu = document.getElementById('main-menu');
-    const nlabsPage = document.getElementById('nlabs-page');
+    const page = document.getElementById('login-container');
+    mainMenu.classList.add('fade-out');
+    isUser2 = false;
 
-    nlabsPage.classList.add('fade-out');
+
     setTimeout(() => {
-        nlabsPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        nlabsPage.classList.remove('fade-out');
+        mainMenu.style.display = 'none';
+        document.getElementById("Welcome").textContent = "Welcome, Dr. Ghiles.";
+        page.style.display = 'block';
+        page.classList.add('fade-in');
+        mainMenu.classList.remove('fade-out');
     }, 1000);
-});
-
-document.getElementById('back-button3').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const pronePage = document.getElementById('prone-page');
-
-    pronePage.classList.add('fade-out');
-    setTimeout(() => {
-        pronePage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        pronePage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button4').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const nwdwnPage = document.getElementById('nwdwn-page');
-
-    nwdwnPage.classList.add('fade-out');
-    setTimeout(() => {
-        nwdwnPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        nwdwnPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button5').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const liliaPage = document.getElementById('lilia-page');
-
-    liliaPage.classList.add('fade-out');
-    setTimeout(() => {
-        liliaPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        liliaPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button6').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const whitePage = document.getElementById('white-page');
-
-    whitePage.classList.add('fade-out');
-    setTimeout(() => {
-        whitePage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        whitePage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button7').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const evrlyPage = document.getElementById('evrly-page');
-
-    evrlyPage.classList.add('fade-out');
-    setTimeout(() => {
-        evrlyPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        evrlyPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button8').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const lstarPage = document.getElementById('lstar-page');
-
-    lstarPage.classList.add('fade-out');
-    setTimeout(() => {
-        lstarPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        lstarPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button9').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const simx2Page = document.getElementById('simx2-page');
-
-    simx2Page.classList.add('fade-out');
-    setTimeout(() => {
-        simx2Page.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        simx2Page.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button10').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const marinPage = document.getElementById('marin-page');
-
-    marinPage.classList.add('fade-out');
-    setTimeout(() => {
-        marinPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        marinPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button11').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const nikogPage = document.getElementById('nikog-page');
-
-    nikogPage.classList.add('fade-out');
-    setTimeout(() => {
-        nikogPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        nikogPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button12').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const blankPage = document.getElementById('blank-page');
-
-    blankPage.classList.add('fade-out');
-    setTimeout(() => {
-        blankPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        blankPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button13').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const caelaPage = document.getElementById('caela-page');
-
-    caelaPage.classList.add('fade-out');
-    setTimeout(() => {
-        caelaPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        caelaPage.classList.remove('fade-out');
-    }, 1000);
-});
-
-document.getElementById('back-button14').addEventListener('click', function() {
-    const mainMenu = document.getElementById('main-menu');
-    const mayagPage = document.getElementById('mayag-page');
-
-    mayagPage.classList.add('fade-out');
-    setTimeout(() => {
-        mayagPage.style.display = 'none';
-        mainMenu.style.display = 'block';
-        mainMenu.classList.add('fade-in');
-        mayagPage.classList.remove('fade-out');
-    }, 1000);
-});
+}
