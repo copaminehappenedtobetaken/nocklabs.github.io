@@ -37,7 +37,7 @@ function main() {
         gn801: "gn801-page",
         fg8xx: "fg8xx-page",
         no317: "no317-page",
-        alt6s: "alt6s-page",
+        nghre: "nghre-page",
         jg213: "jg213-page",
         web4c: "web4c-page",
         tvs52: "tvs52-page",
