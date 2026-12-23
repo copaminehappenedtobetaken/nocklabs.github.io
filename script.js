@@ -24,7 +24,6 @@ function main() {
         marin: "marin-page",
         ctrlz: "marin-page",
         nikog: "nikog-page",
-        kaela: "caela-page",
         blank: "blank-page",
         mwp00: "blank-page",
         mayag: "mayag-page",
@@ -57,6 +56,7 @@ function main() {
         a1105: "A1105-page",
         a1108: "A1108-page",
         smkii: "SMKII-page",
+        smk2p: "smk2p-page",
         asher: "asher-page"
     }
 
