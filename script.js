@@ -265,17 +265,8 @@ function main() {
         const field = document.getElementById(id);
 
         // i dont know how i thought this was mobile support, this is just the code enter system
-        field.addEventListener("keydown", e => {
+        field.addEventListener("input", e => {
             e.target.value = e.target.value.toLowerCase();
-
-            if (e.key === "Backspace") {
-                return;
-            }
-
-            if (e.key === "Enter") {
-                checkCode();
-            }
-
             if (e.target.value.length === 1 && inputs[index + 1]) {
                 document.getElementById(inputs[index + 1]).focus();
             }
@@ -283,9 +274,15 @@ function main() {
 
         // we're going back in text to the first input to get typos off the menu
         field.addEventListener("keydown", e => {
-            if (e.key === "Backspace") {
+            //if (e.key === "Backspace") {
                 // this singluar millisecond fixes the entire issue of the last letter being skipped. thank you javascript
-                wait(1).then(() => { document.getElementById(inputs[index - 1]).focus(); });
+               // wait(1).then(() => { document.getElementById(inputs[index - 1]).focus(); });
+           // }
+            if (e.key === "Enter") {
+                checkCode();
+            }
+            if (e.key === "Backspace" && e.target.value === "" && index > 0) {
+                document.getElementById(inputs[index - 1]).focus();
             }
         });
     });
