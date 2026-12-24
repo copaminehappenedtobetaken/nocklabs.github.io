@@ -57,6 +57,7 @@ function main() {
         a1108: "A1108-page",
         smkii: "SMKII-page",
         smk2p: "smk2p-page",
+        x2sda: "x2sda-page",
         asher: "asher-page"
     }
 
